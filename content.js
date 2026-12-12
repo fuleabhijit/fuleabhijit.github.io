@@ -22,7 +22,7 @@ const SITE = {
     linkedin: "https://www.linkedin.com/in/abhijit-fule/"
   },
   formEndpoint: "",
-  calLink: ""
+  calLink: "https://calendly.com/abhijitvinodfule/30min"
 };
 
 const HERO_WORDS = ["websites", "apps", "internal tools", "landing pages"];
