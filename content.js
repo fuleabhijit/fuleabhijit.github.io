@@ -100,10 +100,10 @@ const CONTACT = {
 
 const ABOUT = {
   eyebrow: "ABOUT",
-  heading: "I build websites and apps for small teams.",
+  heading: "I build websites and apps for teams.",
   lede: "I'm a freelance developer in Pune. I value clear briefs, thoughtful execution, and work that holds up over time.",
   body: [
-    "I build websites, apps, and the tools behind them. For small teams, I handle the full build — design, development, and the details after launch.",
+    "I build websites, apps, and the tools behind them. For teams, I handle the full build — design, development, and the details after launch.",
     "I built a product site with a CRM, WhatsApp and LinkedIn follow-ups, and stock tracking for a concrete chemicals company. I built catalogue and quote sites for a support-systems supplier. I worked on VinculOS, an AI companion app for seniors and families, now on Android and iOS.",
     "I'm finishing my engineering degree in Pune. I stay hands-on from the first brief through launch."
   ],
