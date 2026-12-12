@@ -10,7 +10,7 @@ const SITE = {
   availability: "Available",
   bioStart: "I'm Abhijit, a ",
   bioMark: "freelance full stack engineer",
-  bioEnd: " in Pune. I build websites, apps, and internal tools for small teams — and I fix the things that break around them.",
+  bioEnd: " in Pune. I handle design and development from the first brief through launch.",
   email: "fuleabhijit04@gmail.com",
   whatsappNumber: "919322950728",
   whatsappMessage: "Hi Abhijit, I came across your portfolio and would like to discuss a project.",
@@ -21,16 +21,15 @@ const SITE = {
     github: "https://github.com/fuleabhijit",
     linkedin: "https://www.linkedin.com/in/abhijit-fule/"
   },
-  formEndpoint: "",
   calLink: "https://calendly.com/abhijitvinodfule/30min"
 };
 
-const HERO_WORDS = ["websites", "apps", "internal tools", "landing pages"];
+const HERO_WORDS = ["websites", "apps", "internal tools"];
 
 const PROJECT_SECTION = {
   heading: "Work.",
   lede: "A few things I have built.",
-  upcoming: "SNS Global Trade — dehydrated fruit import and export. In progress."
+  upcoming: "In progress: SNS Global Trade — dehydrated fruit import and export."
 };
 
 const PROJECTS = [
@@ -84,25 +83,19 @@ const PROJECTS = [
   }
 ];
 
-const CLIENTS = ["Cemvera Industries", "Effinix Solutions", "VinculOS", "SNS Global Trade (soon)"];
+const CLIENTS = ["Cemvera Industries", "Effinix Solutions", "VinculOS"];
 
 const COLLAB_BAND = {
-  eyebrow: "FREELANCE",
-  heading: "Websites and apps, built to work.",
-  body: "From early ideas to launch, I build websites, apps, and internal tools for small teams.",
-  cta: "Start a conversation"
+  eyebrow: "HOW I WORK",
+  heading: "One person, start to finish.",
+  body: "Design, development, and post-launch details handled in one place."
 };
 
 const CONTACT = {
   eyebrow: "CONTACT",
   headingStart: "Let's ",
   headingMark: "build it",
-  body: "For project enquiries and collaborations, use the form below or email me directly.",
-  labels: { name: "Name", email: "Email address", message: "Message" },
-  placeholder: "What are you building?",
-  submit: "Send message",
-  success: "Message sent. Thanks for getting in touch.",
-  error: "Your message couldn't be sent. Email me at {email} instead."
+  body: "For a project or collaboration, book a call or email me directly."
 };
 
 const ABOUT = {

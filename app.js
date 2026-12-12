@@ -476,7 +476,6 @@
     var ce = $("[data-collab-eyebrow]"); if (ce) ce.textContent = COLLAB_BAND.eyebrow;
     var ch = $("[data-collab-heading]"); if (ch) ch.textContent = COLLAB_BAND.heading;
     var cb = $("[data-collab-body]"); if (cb) cb.textContent = COLLAB_BAND.body;
-    var cc = $("[data-collab-cta]"); if (cc) cc.textContent = COLLAB_BAND.cta;
 
     var cte = $("[data-contact-eyebrow]"); if (cte) cte.textContent = CONTACT.eyebrow;
     var contactHeading = $("[data-contact-heading]");
@@ -489,114 +488,6 @@
     if (contactEmail) {
       contactEmail.textContent = SITE.email;
       contactEmail.href = "mailto:" + SITE.email;
-    }
-    var ln = $("[data-label-name]"); if (ln) ln.textContent = CONTACT.labels.name;
-    var le = $("[data-label-email]"); if (le) le.textContent = CONTACT.labels.email;
-    var lm = $("[data-label-message]"); if (lm) lm.textContent = CONTACT.labels.message;
-    var ph = $("[data-placeholder]"); if (ph) ph.placeholder = CONTACT.placeholder;
-    var sb = $("[data-submit-label]"); if (sb) sb.textContent = CONTACT.submit;
-    var submit = $("[data-submit]");
-    if (submit) submit.setAttribute("aria-label", CONTACT.submit);
-    var form = $("[data-form]");
-    if (form) {
-      var fields = $$("input, textarea", form);
-      var status = $("[data-form-status]", form);
-      function syncField(field) {
-        var wrapper = field.parentNode;
-        wrapper.classList.toggle("is-filled", Boolean(field.value.trim()));
-      }
-      fields.forEach(function (field) {
-        syncField(field);
-        field.addEventListener("input", function () {
-          syncField(field);
-          field.parentNode.classList.remove("is-invalid");
-          field.removeAttribute("aria-invalid");
-        });
-      });
-
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        var ok = true;
-        var firstInvalid = null;
-        fields.forEach(function (f) {
-          var invalid = !f.value.trim() || (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));
-          var wrapper = f.parentNode;
-          if (invalid) {
-            ok = false;
-            f.setAttribute("aria-invalid", "true");
-            wrapper.classList.remove("is-invalid");
-            if (!reducedMotion.matches) void wrapper.offsetWidth;
-            wrapper.classList.add("is-invalid");
-            if (!firstInvalid) firstInvalid = f;
-          } else {
-            f.removeAttribute("aria-invalid");
-            wrapper.classList.remove("is-invalid");
-          }
-        });
-        if (!ok) {
-          if (status) status.textContent = "Please check the highlighted fields.";
-          firstInvalid.focus();
-          return;
-        }
-        var btn = $("[data-submit]");
-        var label = $("[data-submit-label]", btn);
-        var original = label.textContent;
-        if (!SITE.formEndpoint) {
-          var data = new FormData(form);
-          var subject = encodeURIComponent("Website inquiry from " + data.get("name"));
-          var message = encodeURIComponent(
-            "Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message")
-          );
-          var mailto = "mailto:" + SITE.email + "?subject=" + subject + "&body=" + message;
-          if (status) {
-            status.textContent = "Your email app should open with this message. If it doesn't, ";
-            var fallback = document.createElement("a");
-            fallback.href = mailto;
-            fallback.textContent = "send it by email";
-            status.appendChild(fallback);
-            fallback.focus();
-          }
-          window.location.href = mailto;
-          return;
-        }
-
-        btn.disabled = true;
-        btn.setAttribute("aria-label", "Sending message");
-        label.textContent = "Sending…";
-        btn.classList.add("is-sending");
-        try {
-          var response = await fetch(SITE.formEndpoint, {
-            method: "POST",
-            headers: { Accept: "application/json" },
-            body: new FormData(form)
-          });
-          if (!response.ok) throw new Error("Form endpoint returned " + response.status);
-          var success = CONTACT.success;
-          window.scrambleText(label, success, 500);
-          btn.setAttribute("aria-label", success);
-          btn.classList.remove("is-sending");
-          btn.classList.add("is-sent");
-          if (status) status.textContent = success;
-          form.reset();
-          fields.forEach(function (field) {
-            syncField(field);
-            field.removeAttribute("aria-invalid");
-          });
-          setTimeout(function () {
-            label.textContent = original;
-            btn.setAttribute("aria-label", original);
-            btn.classList.remove("is-sent", "is-sending");
-            btn.disabled = false;
-          }, 4000);
-        } catch (error) {
-          console.error("Contact form submission failed:", error);
-          btn.classList.remove("is-sending");
-          btn.disabled = false;
-          btn.setAttribute("aria-label", original);
-          label.textContent = original;
-          if (status) status.textContent = CONTACT.error.replace("{email}", SITE.email);
-        }
-      });
     }
   }
 
