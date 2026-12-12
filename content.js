@@ -69,6 +69,18 @@ const PROJECTS = [
     href: "https://effinixsolutions.com",
     image: "assets/projects/effinix.jpg",
     caption: "Effinix Solutions — 2026"
+  },
+  {
+    slug: "uconnekt",
+    tag: "WEB",
+    title: "UConneKT",
+    year: "2026",
+    summary: "A validation-first contact platform designed to keep B2B data accurate.",
+    description: "UConneKT is building a validation layer for professional contact intelligence. It aims to address stale B2B data with ongoing real-world confirmation, connecting digital collection with offline validation.",
+    tech: ["B2B SaaS", "Contact intelligence", "Data validation", "GTM infrastructure"],
+    href: "https://www.uconnekt.com/",
+    image: "assets/projects/uconnekt.png",
+    caption: "UConneKT — 2026"
   }
 ];
 
