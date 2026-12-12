@@ -10,31 +10,58 @@
   var reduced = reducedMotion.matches;
   var calendlyWidgetPromise;
 
-  function loadCalendlyWidget() {
+  function loadCalendlyStyles() {
+    if (document.querySelector("[data-calendly-widget-styles]")) {
+      return Promise.resolve();
+    }
+
+    return new Promise(function (resolve, reject) {
+      var stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = "https://assets.calendly.com/assets/external/widget.css";
+      stylesheet.setAttribute("data-calendly-widget-styles", "");
+      stylesheet.onload = resolve;
+      stylesheet.onerror = function () {
+        stylesheet.remove();
+        reject(new Error("Calendly widget styles could not be loaded."));
+      };
+      document.head.appendChild(stylesheet);
+    });
+  }
+
+  function loadCalendlyScript() {
     if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
       return Promise.resolve(window.Calendly);
     }
 
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = "https://assets.calendly.com/assets/external/widget.js";
+      script.async = true;
+      script.onload = function () {
+        if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
+          resolve(window.Calendly);
+        } else {
+          script.remove();
+          reject(new Error("Calendly popup API was not available after the widget loaded."));
+        }
+      };
+      script.onerror = function () {
+        script.remove();
+        reject(new Error("Calendly widget script could not be loaded."));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function loadCalendlyWidget() {
     if (!calendlyWidgetPromise) {
-      calendlyWidgetPromise = new Promise(function (resolve, reject) {
-        var script = document.createElement("script");
-        script.src = "https://assets.calendly.com/assets/external/widget.js";
-        script.async = true;
-        script.onload = function () {
-          if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
-            resolve(window.Calendly);
-          } else {
-            reject(new Error("Calendly popup API was not available after the widget loaded."));
-          }
-        };
-        script.onerror = function () {
-          reject(new Error("Calendly widget script could not be loaded."));
-        };
-        document.head.appendChild(script);
-      }).catch(function (error) {
-        calendlyWidgetPromise = null;
-        throw error;
-      });
+      calendlyWidgetPromise = Promise.all([loadCalendlyStyles(), loadCalendlyScript()])
+        .then(function (results) { return results[1]; })
+        .catch(function (error) {
+          calendlyWidgetPromise = null;
+          throw error;
+        });
     }
 
     return calendlyWidgetPromise;
