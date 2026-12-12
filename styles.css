@@ -787,7 +787,6 @@ p { margin: 0; }
   40%, 80% { transform: translateX(3px); }
 }
 .form .btn { margin-top: 24px; height: 48px; }
-.form__note { margin-top: 12px; color: var(--muted); font-size: 12px; text-align: center; }
 .form__status { min-height: 1.5em; margin-top: 12px; color: var(--muted); font-size: 13px; }
 .form__status a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
 .submit-label { transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft); }

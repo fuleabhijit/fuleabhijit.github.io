@@ -497,9 +497,6 @@
     var sb = $("[data-submit-label]"); if (sb) sb.textContent = CONTACT.submit;
     var submit = $("[data-submit]");
     if (submit) submit.setAttribute("aria-label", CONTACT.submit);
-    var note = $("[data-form-note]");
-    if (note) note.textContent = CONTACT.note;
-
     var form = $("[data-form]");
     if (form) {
       var fields = $$("input, textarea", form);

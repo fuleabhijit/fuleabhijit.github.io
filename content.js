@@ -7,7 +7,7 @@ const SITE = {
   name: "Abhijit Fule",
   url: "https://abhijitfule.dev",
   role: "Freelance developer",
-  availability: "Open for work",
+  availability: "Available",
   bioStart: "I'm Abhijit, a ",
   bioMark: "freelance full stack engineer",
   bioEnd: " in Pune. I build websites, apps, and internal tools for small teams — and I fix the things that break around them.",
@@ -88,38 +88,37 @@ const CLIENTS = ["Cemvera Industries", "Effinix Solutions", "VinculOS", "SNS Glo
 
 const COLLAB_BAND = {
   eyebrow: "FREELANCE",
-  heading: "Need a website or an app?",
-  body: "I work with small teams and solo founders. Clear scope, honest timelines, and a site people can actually find. I also take on the smaller jobs around a build — fixes, updates, and the odd request nobody else wants.",
-  cta: "Tell me about it"
+  heading: "Websites and apps, built to work.",
+  body: "From early ideas to launch, I build websites, apps, and internal tools for small teams.",
+  cta: "Start a conversation"
 };
 
 const CONTACT = {
-  eyebrow: "GET IN TOUCH",
+  eyebrow: "CONTACT",
   headingStart: "Let's ",
   headingMark: "build it",
-  body: "Tell me what you need. I reply within one working day.",
+  body: "For project enquiries and collaborations, use the form below or email me directly.",
   labels: { name: "Name", email: "Email address", message: "Message" },
   placeholder: "What are you building?",
   submit: "Send message",
-  note: "I reply within one working day.",
-  success: "Sent. I'll reply within one working day.",
-  error: "That did not send. Email me at {email} instead."
+  success: "Message sent. Thanks for getting in touch.",
+  error: "Your message couldn't be sent. Email me at {email} instead."
 };
 
 const ABOUT = {
   eyebrow: "ABOUT",
   heading: "I build websites and apps for small teams.",
-  lede: "I'm a freelance developer in Pune. I like clear briefs, short timelines, and work that still holds up a year later.",
+  lede: "I'm a freelance developer in Pune. I value clear briefs, thoughtful execution, and work that holds up over time.",
   body: [
-    "I build websites, apps, and the tools behind them. Most of my work is for small teams that need one person to handle the whole thing — the design, the build, and the fixes after launch.",
+    "I build websites, apps, and the tools behind them. For small teams, I handle the full build — design, development, and the details after launch.",
     "I built a product site with a CRM, WhatsApp and LinkedIn follow-ups, and stock tracking for a concrete chemicals company. I built catalogue and quote sites for a support-systems supplier. I worked on VinculOS, an AI companion app for seniors and families, now on Android and iOS.",
-    "I'm finishing my engineering degree in Pune. I take on a few projects at a time, so each one gets proper attention."
+    "I'm finishing my engineering degree in Pune. I stay hands-on from the first brief through launch."
   ],
   facts: [
     { label: "Based in", value: "Pune, India" },
     { label: "Work", value: "Freelance developer" },
     { label: "Studying", value: "BE, Savitribai Phule Pune University (2023–2027)" },
-    { label: "Availability", value: "Open for work" }
+    { label: "Availability", value: "Available" }
   ],
   experience: [
     {
@@ -145,8 +144,8 @@ const ABOUT = {
     }
   ],
   cta: {
-    line: "Have something in mind?",
-    label: "Tell me about it",
+    line: "Have a project in mind?",
+    label: "Start a conversation",
     href: "#contact"
   }
 };
