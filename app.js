@@ -8,6 +8,37 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduced = reducedMotion.matches;
+  var calendlyWidgetPromise;
+
+  function loadCalendlyWidget() {
+    if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
+      return Promise.resolve(window.Calendly);
+    }
+
+    if (!calendlyWidgetPromise) {
+      calendlyWidgetPromise = new Promise(function (resolve, reject) {
+        var script = document.createElement("script");
+        script.src = "https://assets.calendly.com/assets/external/widget.js";
+        script.async = true;
+        script.onload = function () {
+          if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
+            resolve(window.Calendly);
+          } else {
+            reject(new Error("Calendly popup API was not available after the widget loaded."));
+          }
+        };
+        script.onerror = function () {
+          reject(new Error("Calendly widget script could not be loaded."));
+        };
+        document.head.appendChild(script);
+      }).catch(function (error) {
+        calendlyWidgetPromise = null;
+        throw error;
+      });
+    }
+
+    return calendlyWidgetPromise;
+  }
 
   /* ---------------- icons ---------------- */
   var ICONS = {
@@ -36,9 +67,16 @@
     var bookingHref = SITE.calLink || "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Let's talk about a project");
     $$("[data-booking-link]").forEach(function (el) {
       el.href = bookingHref;
-      if (/^https?:/.test(bookingHref)) {
-        el.target = "_blank";
-        el.rel = "noopener";
+      if (SITE.calLink) {
+        el.addEventListener("click", function (event) {
+          event.preventDefault();
+          loadCalendlyWidget().then(function (calendly) {
+            calendly.initPopupWidget({ url: bookingHref });
+          }).catch(function (error) {
+            console.error("Could not open the Calendly popup. Opening the booking page instead.", error);
+            window.location.assign(bookingHref);
+          });
+        });
       }
     });
     var socials = $("[data-socials]");
